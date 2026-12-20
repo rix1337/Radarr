@@ -1,0 +1,43 @@
+{
+  "items": [
+    {
+      "id": "r1.AbCdEf-_123",
+      "title": "Movie.Title.2024.German.1080p.WEB.h264-GROUP",
+      "source": { "key": "xx", "language": "de" },
+      "category": { "id": 2000, "name": "Movies" },
+      "imdb_id": "tt0000001",
+      "size_bytes": 1610612736,
+      "published_at": "2024-03-05T10:20:30Z",
+      "published_at_estimated": false,
+      "download": { "client": "example-downloader", "archive_password_known": true, "interaction_known": false },
+      "warnings": [],
+      "field_added_in_a_future_version": { "anything": true }
+    },
+    {
+      "id": "r1.XyZ",
+      "title": "Other.Movie.2023.German.720p.WEB.h264-GROUP",
+      "source": { "key": "yy", "language": "de" },
+      "category": { "id": 2000, "name": "Movies" },
+      "imdb_id": null,
+      "size_bytes": null,
+      "published_at": "2023-06-07T08:09:10Z",
+      "published_at_estimated": true,
+      "download": { "client": "example-downloader", "archive_password_known": false, "interaction_known": false },
+      "warnings": ["size_unknown"]
+    },
+    {
+      "id": "r1.NoDate",
+      "title": "Missing.Date.2022-GROUP",
+      "published_at": null
+    },
+    {
+      "id": "",
+      "title": "Missing.Id.2022-GROUP",
+      "published_at": "2022-01-01T00:00:00Z"
+    }
+  ],
+  "offset": 0,
+  "limit": 100,
+  "has_more": false,
+  "complete": true
+}
