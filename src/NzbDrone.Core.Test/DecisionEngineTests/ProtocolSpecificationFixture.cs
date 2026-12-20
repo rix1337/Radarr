@@ -71,5 +71,34 @@ namespace NzbDrone.Core.Test.DecisionEngineTests
 
             Subject.IsSatisfiedBy(_remoteMovie, new()).Accepted.Should().Be(false);
         }
+
+        [Test]
+        public void should_be_true_if_direct_download_and_direct_download_is_enabled()
+        {
+            GivenProtocol(DownloadProtocol.DirectDownload);
+            _delayProfile.EnableDirectDownload = true;
+
+            Subject.IsSatisfiedBy(_remoteMovie, new()).Accepted.Should().Be(true);
+        }
+
+        [Test]
+        public void should_be_false_if_direct_download_and_direct_download_is_disabled()
+        {
+            GivenProtocol(DownloadProtocol.DirectDownload);
+            _delayProfile.EnableDirectDownload = false;
+
+            Subject.IsSatisfiedBy(_remoteMovie, new()).Accepted.Should().Be(false);
+        }
+
+        [Test]
+        public void should_be_true_if_direct_download_and_usenet_and_torrent_are_disabled()
+        {
+            GivenProtocol(DownloadProtocol.DirectDownload);
+            _delayProfile.EnableUsenet = false;
+            _delayProfile.EnableTorrent = false;
+            _delayProfile.EnableDirectDownload = true;
+
+            Subject.IsSatisfiedBy(_remoteMovie, new()).Accepted.Should().Be(true);
+        }
     }
 }

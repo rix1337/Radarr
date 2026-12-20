@@ -12,6 +12,8 @@ const newDelayProfile = {
   preferredProtocol: 'usenet',
   usenetDelay: 0,
   torrentDelay: 0,
+  enableDirectDownload: true,
+  directDownloadDelay: 0,
   bypassIfHighestQuality: false,
   bypassIfAboveCustomFormatScore: false,
   minimumCustomFormatScore: 0,
@@ -71,6 +73,10 @@ function createMapStateToProps() {
         protocol = 'onlyUsenet';
       }
 
+      if (!enableUsenet && !enableTorrent) {
+        protocol = 'onlyDirectDownload';
+      }
+
       return {
         protocol,
         ...delayProfile
@@ -128,12 +134,19 @@ class EditDelayProfileModalContentConnector extends Component {
       case 'onlyUsenet':
         this.props.setDelayProfileValue({ name: 'enableUsenet', value: true });
         this.props.setDelayProfileValue({ name: 'enableTorrent', value: false });
+        this.props.setDelayProfileValue({ name: 'enableDirectDownload', value: false });
         this.props.setDelayProfileValue({ name: 'preferredProtocol', value: 'usenet' });
         break;
       case 'onlyTorrent':
         this.props.setDelayProfileValue({ name: 'enableUsenet', value: false });
         this.props.setDelayProfileValue({ name: 'enableTorrent', value: true });
+        this.props.setDelayProfileValue({ name: 'enableDirectDownload', value: false });
         this.props.setDelayProfileValue({ name: 'preferredProtocol', value: 'torrent' });
+        break;
+      case 'onlyDirectDownload':
+        this.props.setDelayProfileValue({ name: 'enableUsenet', value: false });
+        this.props.setDelayProfileValue({ name: 'enableTorrent', value: false });
+        this.props.setDelayProfileValue({ name: 'enableDirectDownload', value: true });
         break;
       default:
         throw Error(`Unknown protocol option: ${value}`);

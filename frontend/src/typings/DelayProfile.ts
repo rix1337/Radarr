@@ -7,6 +7,8 @@ interface DelayProfile extends ModelBase {
   preferredProtocol: string;
   usenetDelay: number;
   torrentDelay: number;
+  enableDirectDownload: boolean;
+  directDownloadDelay: number;
   bypassIfHighestQuality: boolean;
   bypassIfAboveCustomFormatScore: boolean;
   minimumCustomFormatScore: number;

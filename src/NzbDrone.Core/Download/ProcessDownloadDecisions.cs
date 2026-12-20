@@ -8,6 +8,7 @@ using NzbDrone.Core.Download.Clients;
 using NzbDrone.Core.Download.Pending;
 using NzbDrone.Core.Exceptions;
 using NzbDrone.Core.Indexers;
+using NzbDrone.Core.Parser.Model;
 
 namespace NzbDrone.Core.Download
 {
@@ -45,13 +46,10 @@ namespace NzbDrone.Core.Download
 
             var pendingAddQueue = new List<Tuple<DownloadDecision, PendingReleaseReason>>();
 
-            var usenetFailed = false;
-            var torrentFailed = false;
+            var unavailableClients = new HashSet<string>();
 
             foreach (var report in prioritizedDecisions)
             {
-                var downloadProtocol = report.RemoteMovie.Release.DownloadProtocol;
-
                 // Skip if already grabbed
                 if (IsMovieProcessed(grabbed, report))
                 {
@@ -64,8 +62,7 @@ namespace NzbDrone.Core.Download
                     continue;
                 }
 
-                if ((downloadProtocol == DownloadProtocol.Usenet && usenetFailed) ||
-                    (downloadProtocol == DownloadProtocol.Torrent && torrentFailed))
+                if (unavailableClients.Contains(GetDownloadClientKey(report.RemoteMovie.Release)))
                 {
                     PreparePending(pendingAddQueue, grabbed, pending, report, PendingReleaseReason.DownloadClientUnavailable);
                     continue;
@@ -97,14 +94,7 @@ namespace NzbDrone.Core.Download
                         {
                             PreparePending(pendingAddQueue, grabbed, pending, report, PendingReleaseReason.DownloadClientUnavailable);
 
-                            if (downloadProtocol == DownloadProtocol.Usenet)
-                            {
-                                usenetFailed = true;
-                            }
-                            else if (downloadProtocol == DownloadProtocol.Torrent)
-                            {
-                                torrentFailed = true;
-                            }
+                            unavailableClients.Add(GetDownloadClientKey(report.RemoteMovie.Release));
 
                             break;
                         }
@@ -122,6 +112,17 @@ namespace NzbDrone.Core.Download
             }
 
             return new ProcessedDecisions(grabbed, pending, rejected);
+        }
+
+        private static string GetDownloadClientKey(ReleaseInfo release)
+        {
+            // Each direct download indexer is served by its own server, one being unavailable doesn't affect the others
+            if (release.DownloadProtocol == DownloadProtocol.DirectDownload)
+            {
+                return $"{release.DownloadProtocol}:{release.IndexerId}";
+            }
+
+            return release.DownloadProtocol.ToString();
         }
 
         public async Task<ProcessedDecisionResult> ProcessDecision(DownloadDecision decision, int? downloadClientId)

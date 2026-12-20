@@ -30,26 +30,31 @@ function AddIndexerModalContent({
   const { isSchemaFetching, isSchemaPopulated, schemaError, schema } =
     useSelector((state: AppState) => state.settings.indexers);
 
-  const { usenetIndexers, torrentIndexers } = useMemo(() => {
-    return schema.reduce<{
-      usenetIndexers: Indexer[];
-      torrentIndexers: Indexer[];
-    }>(
-      (acc, item) => {
-        if (item.protocol === 'usenet') {
-          acc.usenetIndexers.push(item);
-        } else if (item.protocol === 'torrent') {
-          acc.torrentIndexers.push(item);
-        }
+  const { usenetIndexers, torrentIndexers, directDownloadIndexers } =
+    useMemo(() => {
+      return schema.reduce<{
+        usenetIndexers: Indexer[];
+        torrentIndexers: Indexer[];
+        directDownloadIndexers: Indexer[];
+      }>(
+        (acc, item) => {
+          if (item.protocol === 'usenet') {
+            acc.usenetIndexers.push(item);
+          } else if (item.protocol === 'torrent') {
+            acc.torrentIndexers.push(item);
+          } else if (item.protocol === 'directDownload') {
+            acc.directDownloadIndexers.push(item);
+          }
 
-        return acc;
-      },
-      {
-        usenetIndexers: [],
-        torrentIndexers: [],
-      }
-    );
-  }, [schema]);
+          return acc;
+        },
+        {
+          usenetIndexers: [],
+          torrentIndexers: [],
+          directDownloadIndexers: [],
+        }
+      );
+    }, [schema]);
 
   useEffect(() => {
     dispatch(fetchIndexerSchema());
@@ -102,6 +107,23 @@ function AddIndexerModalContent({
                 })}
               </div>
             </FieldSet>
+
+            {directDownloadIndexers.length ? (
+              <FieldSet legend={translate('DirectDownload')}>
+                <div className={styles.indexers}>
+                  {directDownloadIndexers.map((indexer) => {
+                    return (
+                      <AddIndexerItem
+                        key={indexer.implementation}
+                        {...indexer}
+                        implementation={indexer.implementation}
+                        onIndexerSelect={onIndexerSelect}
+                      />
+                    );
+                  })}
+                </div>
+              </FieldSet>
+            ) : null}
           </div>
         ) : null}
       </ModalBody>

@@ -8,6 +8,8 @@ interface TagDetailsDelayProfileProps {
   enableTorrent: boolean;
   usenetDelay: number;
   torrentDelay: number;
+  enableDirectDownload: boolean;
+  directDownloadDelay: number;
 }
 
 function TagDetailsDelayProfile({
@@ -16,11 +18,15 @@ function TagDetailsDelayProfile({
   enableTorrent,
   usenetDelay,
   torrentDelay,
+  enableDirectDownload,
+  directDownloadDelay,
 }: TagDetailsDelayProfileProps) {
   return (
     <div>
       <div>
-        {titleCase(translate('DelayProfileProtocol', { preferredProtocol }))}
+        {!enableUsenet && !enableTorrent
+          ? translate('OnlyDirectDownload')
+          : titleCase(translate('DelayProfileProtocol', { preferredProtocol }))}
       </div>
 
       <div>
@@ -33,6 +39,12 @@ function TagDetailsDelayProfile({
         {enableTorrent
           ? translate('TorrentDelayTime', { torrentDelay })
           : translate('TorrentsDisabled')}
+      </div>
+
+      <div>
+        {enableDirectDownload
+          ? translate('DirectDownloadDelayTime', { directDownloadDelay })
+          : translate('DirectDownloadDisabled')}
       </div>
     </div>
   );

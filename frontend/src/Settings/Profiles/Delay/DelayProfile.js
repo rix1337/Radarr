@@ -79,6 +79,8 @@ class DelayProfile extends Component {
       preferredProtocol,
       usenetDelay,
       torrentDelay,
+      enableDirectDownload,
+      directDownloadDelay,
       tags,
       tagList,
       isDragging,
@@ -87,7 +89,9 @@ class DelayProfile extends Component {
 
     let preferred = titleCase(translate('PreferProtocol', { preferredProtocol }));
 
-    if (!enableUsenet) {
+    if (!enableUsenet && !enableTorrent) {
+      preferred = translate('OnlyDirectDownload');
+    } else if (!enableUsenet) {
       preferred = translate('OnlyTorrent');
     } else if (!enableTorrent) {
       preferred = translate('OnlyUsenet');
@@ -103,6 +107,7 @@ class DelayProfile extends Component {
         <div className={styles.column}>{preferred}</div>
         <div className={styles.column}>{getDelay(enableUsenet, usenetDelay)}</div>
         <div className={styles.column}>{getDelay(enableTorrent, torrentDelay)}</div>
+        <div className={styles.column}>{getDelay(enableDirectDownload, directDownloadDelay)}</div>
 
         <TagList
           tags={tags}
@@ -158,6 +163,8 @@ DelayProfile.propTypes = {
   preferredProtocol: PropTypes.string.isRequired,
   usenetDelay: PropTypes.number.isRequired,
   torrentDelay: PropTypes.number.isRequired,
+  enableDirectDownload: PropTypes.bool.isRequired,
+  directDownloadDelay: PropTypes.number.isRequired,
   tags: PropTypes.arrayOf(PropTypes.number).isRequired,
   tagList: PropTypes.arrayOf(PropTypes.object).isRequired,
   isDragging: PropTypes.bool.isRequired,

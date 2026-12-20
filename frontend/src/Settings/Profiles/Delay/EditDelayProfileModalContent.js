@@ -41,6 +41,12 @@ const protocolOptions = [
     get value() {
       return translate('OnlyTorrent');
     }
+  },
+  {
+    key: 'onlyDirectDownload',
+    get value() {
+      return translate('OnlyDirectDownload');
+    }
   }
 ];
 
@@ -66,6 +72,8 @@ function EditDelayProfileModalContent(props) {
     enableTorrent,
     usenetDelay,
     torrentDelay,
+    enableDirectDownload,
+    directDownloadDelay,
     bypassIfHighestQuality,
     bypassIfAboveCustomFormatScore,
     minimumCustomFormatScore,
@@ -137,6 +145,39 @@ function EditDelayProfileModalContent(props) {
                       unit="minutes"
                       {...torrentDelay}
                       helpText={translate('TorrentDelayHelpText')}
+                      onChange={onInputChange}
+                    />
+                  </FormGroup> :
+                  null
+              }
+
+              {
+                protocol === 'preferUsenet' || protocol === 'preferTorrent' ?
+                  <FormGroup>
+                    <FormLabel>{translate('EnableDirectDownload')}</FormLabel>
+
+                    <FormInputGroup
+                      type={inputTypes.CHECK}
+                      name="enableDirectDownload"
+                      {...enableDirectDownload}
+                      helpText={translate('EnableDirectDownloadHelpText')}
+                      onChange={onInputChange}
+                    />
+                  </FormGroup> :
+                  null
+              }
+
+              {
+                enableDirectDownload.value ?
+                  <FormGroup>
+                    <FormLabel>{translate('DirectDownloadDelay')}</FormLabel>
+
+                    <FormInputGroup
+                      type={inputTypes.NUMBER}
+                      name="directDownloadDelay"
+                      unit="minutes"
+                      {...directDownloadDelay}
+                      helpText={translate('DirectDownloadDelayHelpText')}
                       onChange={onInputChange}
                     />
                   </FormGroup> :
@@ -241,6 +282,8 @@ const delayProfileShape = {
   enableTorrent: PropTypes.shape(boolSettingShape).isRequired,
   usenetDelay: PropTypes.shape(numberSettingShape).isRequired,
   torrentDelay: PropTypes.shape(numberSettingShape).isRequired,
+  enableDirectDownload: PropTypes.shape(boolSettingShape).isRequired,
+  directDownloadDelay: PropTypes.shape(numberSettingShape).isRequired,
   bypassIfHighestQuality: PropTypes.shape(boolSettingShape).isRequired,
   bypassIfAboveCustomFormatScore: PropTypes.shape(boolSettingShape).isRequired,
   minimumCustomFormatScore: PropTypes.shape(numberSettingShape).isRequired,

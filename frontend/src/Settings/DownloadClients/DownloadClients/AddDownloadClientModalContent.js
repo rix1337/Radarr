@@ -25,6 +25,7 @@ class AddDownloadClientModalContent extends Component {
       schemaError,
       usenetDownloadClients,
       torrentDownloadClients,
+      directDownloadClients,
       onDownloadClientSelect,
       onModalClose
     } = this.props;
@@ -94,6 +95,27 @@ class AddDownloadClientModalContent extends Component {
                     }
                   </div>
                 </FieldSet>
+
+                {
+                  directDownloadClients.length ?
+                    <FieldSet legend={translate('DirectDownload')}>
+                      <div className={styles.downloadClients}>
+                        {
+                          directDownloadClients.map((downloadClient) => {
+                            return (
+                              <AddDownloadClientItem
+                                key={downloadClient.implementation}
+                                implementation={downloadClient.implementation}
+                                {...downloadClient}
+                                onDownloadClientSelect={onDownloadClientSelect}
+                              />
+                            );
+                          })
+                        }
+                      </div>
+                    </FieldSet> :
+                    null
+                }
               </div>
           }
         </ModalBody>
@@ -115,6 +137,7 @@ AddDownloadClientModalContent.propTypes = {
   schemaError: PropTypes.object,
   usenetDownloadClients: PropTypes.arrayOf(PropTypes.object).isRequired,
   torrentDownloadClients: PropTypes.arrayOf(PropTypes.object).isRequired,
+  directDownloadClients: PropTypes.arrayOf(PropTypes.object).isRequired,
   onDownloadClientSelect: PropTypes.func.isRequired,
   onModalClose: PropTypes.func.isRequired
 };

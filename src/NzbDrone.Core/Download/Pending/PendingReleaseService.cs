@@ -394,9 +394,13 @@ namespace NzbDrone.Core.Download.Pending
         {
             var delayProfile = _delayProfileService.AllForTags(remoteMovie.Movie.Tags).OrderBy(d => d.Order).First();
             var delay = delayProfile.GetProtocolDelay(remoteMovie.Release.DownloadProtocol);
-            var minimumAge = _configService.MinimumAge;
 
-            return new[] { delay, minimumAge }.Max();
+            if (remoteMovie.Release.DownloadProtocol != DownloadProtocol.Usenet)
+            {
+                return delay;
+            }
+
+            return Math.Max(delay, _configService.MinimumAge);
         }
 
         private void RemoveGrabbed(RemoteMovie remoteMovie)

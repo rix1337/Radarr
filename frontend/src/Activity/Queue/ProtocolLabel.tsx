@@ -7,8 +7,15 @@ interface ProtocolLabelProps {
   protocol: DownloadProtocol;
 }
 
+const PROTOCOL_NAMES: Record<DownloadProtocol, string> = {
+  usenet: 'nzb',
+  torrent: 'torrent',
+  directDownload: 'ddl',
+  unknown: 'unknown',
+};
+
 function ProtocolLabel({ protocol }: ProtocolLabelProps) {
-  const protocolName = protocol === 'usenet' ? 'nzb' : protocol;
+  const protocolName = PROTOCOL_NAMES[protocol];
 
   return <Label className={styles[protocol]}>{protocolName}</Label>;
 }

@@ -12,6 +12,13 @@
   background-color: var(--usenetColor);
 }
 
+.directDownload {
+  composes: label from '~Components/Label.css';
+
+  border-color: var(--directDownloadColor);
+  background-color: var(--directDownloadColor);
+}
+
 .unknown {
   composes: label from '~Components/Label.css';
 }
